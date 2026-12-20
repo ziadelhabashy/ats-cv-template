@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS-Friendly CV Template – Free, One Page, Prints to PDF</title>
+<meta name="description" content="A simple one-column CV template that applicant tracking systems can read. Click any line to edit it in your browser, then save it as a PDF. Free, one file, no install.">
+<meta name="keywords" content="ats cv template, ats resume template, ats friendly cv, one page cv, cv template free, resume to pdf, editable cv, simple resume template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/ats-cv-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATS-Friendly CV Template – Free, One Page, Prints to PDF">
+<meta property="og:description" content="A one-column CV that applicant tracking systems can read. Edit it in your browser and save it as a PDF, or use the Word version.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/ats-cv-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/ats-cv-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<style>
+  :root { --bg:#ECECEA; --ink:#000; --soft:#555; --accent:#1F4FD1; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, Helvetica, sans-serif; overflow-x:clip; }
+
+  .bar { max-width:8.5in; margin:0 auto; padding:1rem 1rem .8rem; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; }
+  .bar p { margin:0; color:var(--soft); font-size:.9rem; line-height:1.4; flex:1 1 260px; }
+  .bar .btns { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .bar button { font:inherit; font-weight:700; font-size:.92rem; min-height:44px; padding:0 1.1rem; border-radius:8px; border:0; background:#161616; color:#fff; cursor:pointer; }
+  .bar button.ghost { background:transparent; color:#161616; box-shadow:inset 0 0 0 1.5px #161616; }
+  .bar button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .saved { font-size:.82rem; color:var(--soft); min-height:1.2em; }
+
+  /* The page: US Letter, matching the Word version */
+  .page { width:8.5in; min-height:11in; margin:0 auto 2rem; background:#fff; padding:.5in; box-shadow:0 2px 16px rgba(0,0,0,.08); font-size:11pt; line-height:1.15; }
+  @media (max-width:8.7in) { .page { width:100%; min-height:0; padding:6vw 5vw; font-size:10.5pt; } }
+
+  h1 { font-size:20pt; text-align:center; margin:0 0 3pt; font-weight:700; }
+  .contact { text-align:center; margin:0; }
+  .contact a { color:inherit; text-decoration:none; }
+  h2 { font-size:12pt; font-weight:700; text-transform:uppercase; margin:11pt 0 4pt; padding-bottom:2pt; border-bottom:1pt solid #000; break-after:avoid; }
+  p { margin:0; }
+  .entry { margin-top:7pt; break-inside:avoid; }
+  .entry:first-of-type { margin-top:0; }
+  .head b { font-weight:700; }
+  .sub { font-style:italic; margin-top:1pt; }
+  ul { margin:2pt 0 0; padding-left:.375in; }
+  li { margin:0 0 1pt; }
+  .proj .head { font-weight:700; }
+  .proj .desc { font-style:italic; margin-top:1pt; }
+
+  [contenteditable] { outline:none; border-radius:2px; }
+  .editing [contenteditable]:hover { background:#FFF7D6; }
+  .editing [contenteditable]:focus { background:#FFF2BF; box-shadow:0 0 0 2px #FFF2BF; }
+
+  @page { size:letter; margin:.5in; }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { width:auto; min-height:0; margin:0; box-shadow:none; padding:0; font-size:11pt; }
+    [contenteditable]:hover, [contenteditable]:focus { background:none !important; box-shadow:none !important; }
+  }
+</style>
+</head>
+<body class="editing">
+
+<div class="bar">
+  <p><b>Click any line to edit it.</b> Press Enter in a bullet to add another one. Your changes stay in this browser. When it looks right, save it as a PDF.</p>
+  <div class="btns">
+    <button type="button" class="ghost" id="reset">Start over</button>
+    <button type="button" id="print">Save as PDF</button>
+  </div>
+  <div class="saved" id="saved" aria-live="polite"></div>
+</div>
+
+<main class="page" id="cv"></main>
+
+<script>
+/* ============================================================
+   CONFIG: put your own details here.
+   Everything below can also be edited by clicking on the page.
+   Keep it to one column, plain text and standard headings so
+   applicant tracking systems read it correctly.
+   ============================================================ */
+const CONFIG = {
+  NAME: "FIRST LAST",
+  CONTACT_LINE_1: ["City, Country", "your.email@example.com"],
+  CONTACT_LINE_2: ["+00 000 000 0000", "linkedin.com/in/yourname", "github.com/yourname"],
+
+  SUMMARY: "Job title or field with X years of experience in your main area. Skilled in Tool, Tool, and Tool, with hands-on work in what you build or deliver. Known for one or two strengths backed by results. Looking to bring these skills to the kind of role you want.",
+
+  EXPERIENCE: [
+    { org: "Company Name", date: "Mon YYYY - Present", role: "Job Title (Full-Time / Part-Time)", bullets: [
+      "Area of work: Action verb + what you did + tools used, ending with the result (e.g., cut processing time by 30%).",
+      "Area of work: Action verb + task or project you owned, with the team size, budget, or number of users involved.",
+      "Area of work: Action verb + improvement you made + measurable outcome." ] },
+    { org: "Company Name", date: "Mon YYYY - Mon YYYY", role: "Job Title", bullets: [
+      "Area of work: Action verb + what you built, fixed, or delivered + the result in numbers.",
+      "Area of work: Action verb + how you worked with others (clients, seniors, other teams) + outcome.",
+      "Area of work: Action verb + a problem you solved and how it helped the business." ] },
+    { org: "Organization Name", date: "YYYY - YYYY", role: "Role Title", bullets: [
+      "Action verb + responsibility, with scale (e.g., 10+ events, 500+ people).",
+      "Action verb + a task you led or improved and what changed because of it." ] }
+  ],
+
+  EDUCATION: [
+    { org: "University Name", date: "YYYY - Present (Expected Graduation: YYYY)", role: "Degree Name, Major" },
+    { org: "School Name", date: "Graduated YYYY", role: "Certificate or Diploma" }
+  ],
+
+  PROJECTS_TITLE: "Projects",
+  PROJECTS: [
+    { title: "Project Name", tech: "Tech, Tech, Tech", desc: "One or two lines on what the project does, what you built, and the main features or results." },
+    { title: "Project Name", tech: "Tech, Tech", desc: "One or two lines on what the project does, what you built, and the main features or results." },
+    { title: "Project Name", tech: "Tech", desc: "One or two lines on what the project does, what you built, and the main features or results." }
+  ],
+
+  SKILLS_TITLE: "Languages and Skills",
+  SKILLS: [
+    "Languages: Language (Native), Language (Fluent)",
+    "Technical: Skill, Skill, Skill, Skill",
+    "Databases: Skill, Skill",
+    "Tools: Skill, Skill, Skill",
+    "Certifications: Certificate Name (Issuer, YYYY)"
+  ]
+};
+/* ============================ end of CONFIG ============================ */
+
+const STORE = 'ats-cv-template:v1';
+const cv = document.getElementById('cv');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E = 'contenteditable="true" spellcheck="true"';
+
+function build() {
+  const entry = e => `
+    <div class="entry">
+      <p class="head" ${E}><b>${esc(e.org)}</b> | ${esc(e.date)}</p>
+      <p class="sub" ${E}>${esc(e.role)}</p>
+      ${e.bullets && e.bullets.length ? `<ul ${E}>${e.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  const proj = p => `
+    <div class="entry proj">
+      <p class="head" ${E}>${esc(p.title)} | ${esc(p.tech)}</p>
+      <p class="desc" ${E}>${esc(p.desc)}</p>
+    </div>`;
+  return `
+    <h1 ${E}>${esc(CONFIG.NAME)}</h1>
+    <p class="contact" ${E}>${CONFIG.CONTACT_LINE_1.map(esc).join(' | ')}</p>
+    <p class="contact" ${E}>${CONFIG.CONTACT_LINE_2.map(esc).join(' | ')}</p>
+
+    <section><h2 ${E}>Professional Summary</h2><p ${E}>${esc(CONFIG.SUMMARY)}</p></section>
+    <section><h2 ${E}>Experience</h2>${CONFIG.EXPERIENCE.map(entry).join('')}</section>
+    <section><h2 ${E}>Education</h2>${CONFIG.EDUCATION.map(entry).join('')}</section>
+    <section><h2 ${E}>${esc(CONFIG.PROJECTS_TITLE)}</h2>${CONFIG.PROJECTS.map(proj).join('')}</section>
+    <section><h2 ${E}>${esc(CONFIG.SKILLS_TITLE)}</h2><ul ${E}>${CONFIG.SKILLS.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
+}
+
+/* Keep only plain text and the few tags the layout uses, so saved edits stay clean. */
+function clean(html) {
+  const t = document.createElement('template');
+  t.innerHTML = html;
+  const ok = new Set(['MAIN','SECTION','DIV','H1','H2','P','UL','LI','B','STRONG','I','EM','BR']);
+  t.content.querySelectorAll('*').forEach(el => {
+    if (!ok.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
+    [...el.attributes].forEach(a => { if (!['class','contenteditable','spellcheck'].includes(a.name)) el.removeAttribute(a.name); });
+  });
+  return t.innerHTML;
+}
+
+let saved = null;
+try { saved = localStorage.getItem(STORE); } catch (e) {}
+cv.innerHTML = saved ? clean(saved) : build();
+
+const note = document.getElementById('saved');
+let timer;
+cv.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    try { localStorage.setItem(STORE, cv.innerHTML); note.textContent = 'Saved in this browser'; } catch (e) { note.textContent = ''; }
+  }, 400);
+});
+
+/* Paste as plain text, so formatting from other apps does not sneak in. */
+cv.addEventListener('paste', e => {
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, text);
+});
+
+document.getElementById('print').addEventListener('click', () => {
+  const name = (cv.querySelector('h1')?.textContent || 'CV').trim();
+  const old = document.title;
+  document.title = name + ' CV';
+  window.print();
+  document.title = old;
+});
+
+const resetBtn = document.getElementById('reset');
+let armed = null;
+resetBtn.addEventListener('click', () => {
+  if (!armed) {
+    resetBtn.textContent = 'Clear all edits?';
+    armed = setTimeout(() => { armed = null; resetBtn.textContent = 'Start over'; }, 4000);
+    return;
+  }
+  clearTimeout(armed); armed = null; resetBtn.textContent = 'Start over';
+  try { localStorage.removeItem(STORE); } catch (e) {}
+  cv.innerHTML = build();
+  note.textContent = 'Back to the blank template';
+});
+</script>
+</body>
+</html>
