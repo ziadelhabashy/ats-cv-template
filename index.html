@@ -50,11 +50,11 @@
   .editing [contenteditable]:hover { background:#FFF7D6; }
   .editing [contenteditable]:focus { background:#FFF2BF; box-shadow:0 0 0 2px #FFF2BF; }
 
-  @page { size:letter; margin:.5in; }
+  @page { size:letter; margin:0; } /* margin 0 stops the browser adding its date, title and link to the PDF */
   @media print {
     body { background:#fff; }
     .bar { display:none; }
-    .page { width:auto; min-height:0; margin:0; box-shadow:none; padding:0; font-size:11pt; }
+    .page { width:auto; min-height:0; margin:0; box-shadow:none; padding:.5in; -webkit-box-decoration-break:clone; box-decoration-break:clone; font-size:11pt; }
     [contenteditable]:hover, [contenteditable]:focus { background:none !important; box-shadow:none !important; }
   }
 </style>

@@ -16,6 +16,8 @@ Many companies run your CV through an ATS (applicant tracking system) before a p
 2. Click any line and type over it. Press **Enter** inside a bullet list to add a new bullet.
 3. Click **Save as PDF** (or press Ctrl+P / Cmd+P) and choose **Save as PDF**.
 
+**No date or web link on the PDF:** the template already hides them. If your browser still adds them, open **More settings** in the print window and untick **Headers and footers**.
+
 Your edits are kept in that browser, so you can close the tab and come back later. **Start over** clears them.
 
 ### 2. In Word or Google Docs
